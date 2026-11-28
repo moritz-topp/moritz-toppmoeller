@@ -2,17 +2,17 @@
 	<div class="container">
 		<div class="prose">
 			<nav class="not-prose mb-4 flex flex-wrap gap-2">
-				<NuxtLinkLocale class="btn btn-xs btn-primary" to="/agb">
+				<UButton :to="localePath('/agb')" color="primary" variant="solid" size="xs">
 					{{ t("system.terms") }}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-outline btn-xs btn-primary" to="/agb/av">
+				</UButton>
+				<UButton :to="localePath('/agb/av')" color="primary" variant="outline" size="xs">
 					{{
 						t("system.av")
 					}}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-xs btn-primary" to="/agb/dsa">
+				</UButton>
+				<UButton :to="localePath('/agb/dsa')" color="primary" variant="solid" size="xs">
 					{{ t("system.dsa") }}
-				</NuxtLinkLocale>
+				</UButton>
 			</nav>
 
 			<h1>Meldebogen nach Art. A16 DSA</h1>
@@ -22,12 +22,15 @@
 					diese als rechtswidrig ansehen.
 				</h2>
 				<div class="w-full md:px-4">
-					<textarea
+					<UTextarea
 						v-model="dsa.info"
 						required
-						class="textarea w-full textarea-primary"
 						placeholder="..."
 						aria-labelledby="dsa-info-label"
+						color="primary"
+						highlight
+						class="w-full"
+						:ui="{ base: 'rounded-[2rem] px-4 py-2 text-sm ring-2' }"
 					/>
 				</div>
 				<h2 id="dsa-address-label">
@@ -35,11 +38,14 @@
 					zweckdienliche Informationen zur Ermittlung des Inhalts).
 				</h2>
 				<div class="w-full md:px-4">
-					<textarea
+					<UTextarea
 						v-model="dsa.address"
-						class="textarea w-full textarea-primary"
 						placeholder="..."
 						aria-labelledby="dsa-address-label"
+						color="primary"
+						highlight
+						class="w-full"
+						:ui="{ base: 'rounded-[2rem] px-4 py-2 text-sm ring-2' }"
 					/>
 				</div>
 				<h2 id="dsa-name-label">
@@ -47,11 +53,14 @@
 					Organisation, für die Sie die Meldung durchführen.
 				</h2>
 				<div class="w-full md:px-4">
-					<textarea
+					<UTextarea
 						v-model="dsa.name"
-						class="textarea w-full textarea-primary"
 						placeholder="..."
 						aria-labelledby="dsa-name-label"
+						color="primary"
+						highlight
+						class="w-full"
+						:ui="{ base: 'rounded-[2rem] px-4 py-2 text-sm ring-2' }"
 					/>
 				</div>
 				<p>
@@ -185,6 +194,7 @@
 </template>
 
 <script setup lang="ts">
+	const localePath = useLocalePath()
 	const { t } = useI18n()
 
 	definePageMeta({

@@ -1,8 +1,8 @@
 <template>
-	<section class="rounded-4xl border-2 border-base-300 bg-base-100 p-4 md:p-6">
+	<section class="rounded-4xl border-2 border-default bg-default p-4 md:p-6">
 		<header class="flex items-center gap-2 md:gap-3">
-			<div class="flex size-10 items-center justify-center rounded-full bg-base-200 text-primary md:size-12">
-				<Icon :name="props.icon" size="30px" />
+			<div class="flex size-10 items-center justify-center rounded-full bg-muted text-primary md:size-12">
+				<UIcon :name="props.icon" class="size-[30px]" />
 			</div>
 			<h3 class="text-xl font-semibold md:text-2xl">
 				{{ props.title }}
@@ -13,12 +13,12 @@
 			<li
 				v-for="item in props.items || []"
 				:key="item.id"
-				class="flex items-start gap-2 rounded-4xl border border-base-200 p-2 md:gap-3 md:p-3"
+				class="flex items-start gap-2 rounded-4xl border border-muted p-2 md:gap-3 md:p-3"
 			>
-				<Icon
+				<UIcon
 					v-if="item.icon || props.itemIcon"
 					:name="item.icon || props.itemIcon"
-					class="my-auto shrink-0 text-primary"
+					class="my-auto size-4 shrink-0 text-primary"
 				/>
 				<div class="flex flex-col gap-1">
 					<NuxtLink

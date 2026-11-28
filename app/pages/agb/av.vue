@@ -2,17 +2,17 @@
 	<div class="container">
 		<div class="prose">
 			<nav class="not-prose mb-4 flex flex-wrap gap-2">
-				<NuxtLinkLocale class="btn btn-xs btn-primary" to="/agb">
+				<UButton :to="localePath('/agb')" color="primary" variant="solid" size="xs">
 					{{ t("system.terms") }}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-xs btn-primary" to="/agb/av">
+				</UButton>
+				<UButton :to="localePath('/agb/av')" color="primary" variant="solid" size="xs">
 					{{ t("system.av") }}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-outline btn-xs btn-primary" to="/agb/dsa">
+				</UButton>
+				<UButton :to="localePath('/agb/dsa')" color="primary" variant="outline" size="xs">
 					{{
 						t("system.dsa")
 					}}
-				</NuxtLinkLocale>
+				</UButton>
 			</nav>
 
 			<h1>Auftragverarbeitungsvertrag</h1>
@@ -395,13 +395,14 @@
 			<p>440 N Barranca Ave #4133, Covina, CA 91723 (USA)</p>
 			<p>Leistung: Hosting und Infrastruktur</p>
 			<p>Ort der Leistungserbingung: Frankfurt, Stockholm (Schweden), Paris (Frankreich), Dublin (Irland)</p>
-			<span class="divider divider-primary" />
+			<USeparator color="primary" class="my-4" />
 			<h1>Meldebogen nach Art. A16 DSA</h1>
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
+	const localePath = useLocalePath()
 	const { t } = useI18n()
 
 	definePageMeta({

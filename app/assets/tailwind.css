@@ -1,98 +1,94 @@
-/* Tailwind base layer configuration */
-
-/* Tailwind core utilities */
 @import "tailwindcss";
+@import "@nuxt/ui";
 @plugin "@tailwindcss/typography";
 
-@theme {
+/* Nuxt UI turns on antialiased font smoothing; keep the browser default the site was designed with */
+@layer base {
+	body {
+		-webkit-font-smoothing: auto;
+		-moz-osx-font-smoothing: auto;
+	}
+}
+
+@theme static {
 	--font-sans: "Avenir Next", "Nunito Sans", Arial, sans-serif;
+
+	/* Brand purple oklch(0.4893 0.1321 293.38) = 500 */
+	--color-mt-50: oklch(97.5% 0.02 293.4);
+	--color-mt-100: oklch(93.4% 0.04 293.4);
+	--color-mt-200: oklch(85.9% 0.073 293.4);
+	--color-mt-300: oklch(74.9% 0.106 293.4);
+	--color-mt-400: oklch(61.2% 0.125 293.4);
+	--color-mt-500: oklch(0.4893 0.1321 293.38);
+	--color-mt-600: oklch(42.1% 0.125 293.4);
+	--color-mt-700: oklch(36% 0.112 293.4);
+	--color-mt-800: oklch(30.7% 0.099 293.4);
+	--color-mt-900: oklch(26.1% 0.086 293.4);
+	--color-mt-950: oklch(20% 0.073 293.4);
+
+	/* Secondary oklch(0.6682 0.0883 276.34) = 500 */
+	--color-mtsecondary-50: oklch(97.5% 0.013 276.3);
+	--color-mtsecondary-100: oklch(94.9% 0.027 276.3);
+	--color-mtsecondary-200: oklch(90.2% 0.049 276.3);
+	--color-mtsecondary-300: oklch(83.2% 0.071 276.3);
+	--color-mtsecondary-400: oklch(74.6% 0.084 276.3);
+	--color-mtsecondary-500: oklch(0.6682 0.0883 276.34);
+	--color-mtsecondary-600: oklch(55.7% 0.084 276.3);
+	--color-mtsecondary-700: oklch(45.9% 0.075 276.3);
+	--color-mtsecondary-800: oklch(37.2% 0.066 276.3);
+	--color-mtsecondary-900: oklch(29.9% 0.057 276.3);
+	--color-mtsecondary-950: oklch(20% 0.049 276.3);
 }
 
-/* Enable daisyUI */
-@plugin "daisyui" {
-	/* Limit themes to light and dark with sensible defaults */
-	themes:
-		light --default,
-		dark --prefersdark;
-	exclude: properties;
+/* Surfaces and text taken over from the former daisyUI light and dark themes */
+:root {
+	--ui-text: oklch(22.389% 0.031 278.072);
+	--ui-text-highlighted: oklch(22.389% 0.031 278.072);
+	--ui-bg: oklch(100% 0 0);
+	--ui-bg-muted: oklch(93% 0 0);
+	--ui-bg-elevated: oklch(93% 0 0);
+	--ui-bg-accented: oklch(86% 0 0);
+	--ui-border: oklch(86% 0 0);
+	--ui-border-muted: oklch(93% 0 0);
+	--ui-border-accented: oklch(86% 0 0);
 }
 
-/* Light theme */
-@plugin "daisyui/theme" {
-	name: "light";
-	default: true;
-	color-scheme: light;
-
-	--color-primary: oklch(0.4893 0.1321 293.38);
-	--color-primary-content: oklch(95% 0 0);
-	--color-secondary: oklch(0.6682 0.0883 276.34);
-	--color-secondary-content: oklch(5% 0 0);
-
-	--color-accent: oklch(0.5469 0.2021 1.74);
-	--color-accent-content: oklch(95% 0 0);
-	--color-neutral: oklch(27.441% 0.013 253.041);
-	--color-neutral-content: oklch(95% 0 0);
-
-	--color-base-100: oklch(100% 0 0);
-	--color-base-200: oklch(93% 0 0);
-	--color-base-300: oklch(86% 0 0);
-	--color-base-content: oklch(22.389% 0.031 278.072);
-
-	--color-success: oklch(62% 0.194 149.214);
-	--color-success-content: oklch(100% 0 0);
-	--color-warning: oklch(85% 0.199 91.936);
-	--color-warning-content: oklch(0% 0 0);
-	--color-error: oklch(70% 0.191 22.216);
-	--color-error-content: oklch(0% 0 0);
-
-	--radius-selector: 2rem;
-	--radius-field: 2rem;
-	--radius-box: 2rem;
-	--size-selector: 0.25rem;
-	--size-field: 0.25rem;
-	--border: 2px;
-	--depth: 0;
-	--noise: 0;
+.dark {
+	/* daisyUI used the same brand colours in both themes */
+	--ui-primary: var(--ui-color-primary-500);
+	--ui-secondary: var(--ui-color-secondary-500);
+	--ui-text: oklch(95% 0 0);
+	--ui-text-highlighted: oklch(95% 0 0);
+	/* Text on filled primary buttons stays light, as primary-content did */
+	--ui-text-inverted: oklch(95% 0 0);
+	--ui-bg: oklch(24.353% 0 0);
+	--ui-bg-muted: oklch(22.648% 0 0);
+	--ui-bg-elevated: oklch(22.648% 0 0);
+	--ui-bg-accented: oklch(20.944% 0 0);
+	--ui-border: oklch(20.944% 0 0);
+	--ui-border-muted: oklch(22.648% 0 0);
+	--ui-border-accented: oklch(20.944% 0 0);
 }
 
-/* Dark theme */
-@plugin "daisyui/theme" {
-	name: "dark";
-	prefersdark: true;
-	color-scheme: dark;
-
-	--color-primary: oklch(0.4893 0.1321 293.38);
-	--color-primary-content: oklch(95% 0 0);
-	--color-secondary: oklch(0.6682 0.0883 276.34);
-	--color-secondary-content: oklch(5% 0 0);
-
-	--color-accent: oklch(0.5469 0.2021 1.74);
-	--color-accent-content: oklch(95% 0 0);
-	--color-neutral: oklch(27.441% 0.013 253.041);
-	--color-neutral-content: oklch(95% 0 0);
-
-	--color-base-100: oklch(24.353% 0 0);
-	--color-base-200: oklch(22.648% 0 0);
-	--color-base-300: oklch(20.944% 0 0);
-	--color-base-content: oklch(95% 0 0);
-
-	--color-info: oklch(62.616% 0.143 240.033);
-	--color-info-content: oklch(5% 0 0);
-	--color-success: oklch(70.226% 0.094 156.596);
-	--color-success-content: oklch(5% 0 0);
-	--color-warning: oklch(77.482% 0.115 81.519);
-	--color-warning-content: oklch(5% 0 0);
-	--color-error: oklch(51.61% 0.146 29.674);
-	--color-error-content: oklch(95% 0 0);
-
-	--radius-selector: 2rem;
-	--radius-field: 2rem;
-	--radius-box: 2rem;
-	--size-selector: 0.25rem;
-	--size-field: 0.25rem;
-	--border: 2px;
-	--depth: 0;
-	--noise: 0;
+/* daisyUI tied the typography colours to the theme text colour; keep that so prose works in dark mode */
+@layer utilities {
+	:root .prose {
+		--tw-prose-body: color-mix(in oklab, var(--ui-text) 80%, transparent);
+		--tw-prose-headings: var(--ui-text);
+		--tw-prose-lead: var(--ui-text);
+		--tw-prose-links: var(--ui-text);
+		--tw-prose-bold: var(--ui-text);
+		--tw-prose-counters: var(--ui-text);
+		--tw-prose-bullets: color-mix(in oklab, var(--ui-text) 50%, transparent);
+		--tw-prose-hr: color-mix(in oklab, var(--ui-text) 20%, transparent);
+		--tw-prose-quotes: var(--ui-text);
+		--tw-prose-quote-borders: color-mix(in oklab, var(--ui-text) 20%, transparent);
+		--tw-prose-captions: color-mix(in oklab, var(--ui-text) 50%, transparent);
+		--tw-prose-code: var(--ui-text);
+		--tw-prose-th-borders: color-mix(in oklab, var(--ui-text) 50%, transparent);
+		--tw-prose-td-borders: color-mix(in oklab, var(--ui-text) 20%, transparent);
+		--tw-prose-kbd: color-mix(in oklab, var(--ui-text) 80%, transparent);
+	}
 }
 
 /* Smooth scroll behavior */

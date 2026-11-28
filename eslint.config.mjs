@@ -15,18 +15,30 @@ export default withNuxt(
 				overrides: {
 					"no-alert": "off",
 					"no-console": "off",
-					"vue/script-indent": ["error", "tab", {
-						baseIndent: 1,
-					}],
+					"vue/script-indent": [
+						"error",
+						"tab",
+						{
+							baseIndent: 1,
+						},
+					],
 					"style/indent": "off",
-					"vue/block-order": ["error", {
-						order: ["template", "script", "style"],
-					}],
+					"vue/block-order": [
+						"error",
+						{
+							order: ["template", "script", "style"],
+						},
+					],
 				},
 			},
 		},
 	),
-	globalIgnores([".pnpm-store/**", ".nuxt/**", ".output/**", "node_modules/**"]),
+	globalIgnores([
+		".pnpm-store/**",
+		".nuxt/**",
+		".output/**",
+		"node_modules/**",
+	]),
 	{
 		rules: {
 			"no-console": "off",

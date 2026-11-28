@@ -27,8 +27,8 @@
 	const content = {
 		education: {
 			title: t("education.title"),
-			icon: "mdi:school-outline",
-			itemIcon: "mdi:book-education-outline",
+			icon: "i-lucide-graduation-cap",
+			itemIcon: "i-lucide-book-marked",
 			items: [
 				{
 					id: "masters",
@@ -44,8 +44,8 @@
 		},
 		experience: {
 			title: t("experience.title"),
-			icon: "mdi:briefcase-outline",
-			itemIcon: "mdi:hexagon-multiple-outline",
+			icon: "i-lucide-briefcase",
+			itemIcon: "i-lucide-boxes",
 			items: [
 				{
 					id: "temi",
@@ -71,8 +71,8 @@
 		},
 		publications: {
 			title: t("publications.title"),
-			icon: "mdi:book-open-variant",
-			itemIcon: "mdi:file-document-outline",
+			icon: "i-lucide-book-open",
+			itemIcon: "i-lucide-file-text",
 			items: [
 				{
 					id: "bmc2026-gravity",
@@ -102,8 +102,8 @@
 		},
 		languages: {
 			title: t("languages.title"),
-			icon: "mdi:translate",
-			itemIcon: "mdi:bookmark",
+			icon: "i-lucide-languages",
+			itemIcon: "i-lucide-bookmark",
 			items: [
 				{
 					id: "de",
@@ -119,12 +119,21 @@
 		},
 		interests: {
 			title: t("interests.title"),
-			icon: "mdi:compass-outline",
-			itemIcon: "mdi:star-four-points-outline",
+			icon: "i-lucide-compass",
+			itemIcon: "i-lucide-sparkle",
 			items: [
-				{ id: "digitalMedicine", text: t("interests.items.digitalMedicine") },
-				{ id: "medicalInformatics", text: t("interests.items.medicalInformatics") },
-				{ id: "webDev", text: t("interests.items.webDev") },
+				{
+					id: "digitalMedicine",
+					text: t("interests.items.digitalMedicine"),
+				},
+				{
+					id: "medicalInformatics",
+					text: t("interests.items.medicalInformatics"),
+				},
+				{
+					id: "webDev",
+					text: t("interests.items.webDev"),
+				},
 			],
 		},
 	}

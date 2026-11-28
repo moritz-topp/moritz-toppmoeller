@@ -4,10 +4,10 @@ import { defineNuxtConfig } from "nuxt/config"
 import deMessages from "./i18n/locales/de.json" with { type: "json" }
 
 export default defineNuxtConfig({
+	aiReady: false,
 	colorMode: {
 		preference: "system",
 		storage: "sessionStorage",
-		dataValue: "theme",
 		storageKey: "nuxt-color-mode",
 	},
 	css: ["~/assets/tailwind.css"],
@@ -40,8 +40,18 @@ export default defineNuxtConfig({
 			fallbackLocale: "de",
 		},
 		locales: [
-			{ code: "de", language: "de-DE", name: "Deutsch", file: "de.json" },
-			{ code: "en", language: "en-US", name: "English", file: "en.json" },
+			{
+				code: "de",
+				language: "de-DE",
+				name: "Deutsch",
+				file: "de.json",
+			},
+			{
+				code: "en",
+				language: "en-US",
+				name: "English",
+				file: "en.json",
+			},
 		],
 	},
 	icon: {
@@ -49,7 +59,13 @@ export default defineNuxtConfig({
 			scan: true,
 		},
 	},
-	modules: ["@nuxt/eslint", "@nuxt/fonts", "@nuxt/icon", "@nuxtjs/color-mode", "@nuxtjs/i18n", "@nuxtjs/seo"],
+	modules: [
+		"@nuxt/eslint",
+		"@nuxt/fonts",
+		"@nuxt/ui",
+		"@nuxtjs/i18n",
+		"@nuxtjs/seo",
+	],
 	ogImage: {
 		enabled: false,
 	},
@@ -96,7 +112,9 @@ export default defineNuxtConfig({
 	sitemap: {
 		cacheMaxAgeSeconds: 86400,
 		credits: false,
-		xslColumns: [{ label: "URL", width: "100%" }],
+		xslColumns: [
+			{ label: "URL", width: "100%" },
+		],
 		xslTips: false,
 		zeroRuntime: true,
 	},
@@ -105,7 +123,9 @@ export default defineNuxtConfig({
 		typeCheck: "build",
 	},
 	vite: {
-		plugins: [tailwindcss()],
+		plugins: [
+			tailwindcss(),
+		],
 	},
 	compatibilityDate: "2026-08-28",
 })

@@ -1,130 +1,138 @@
 <template>
-	<div class="min-h-screen bg-base-200">
-		<div class="flex flex-col md:flex-row">
-			<aside class="md:w-1/3">
-				<div class="relative top-0 h-64 overflow-hidden md:sticky md:h-screen">
-					<img
-						src="/hero.webp"
-						alt="Hintergrundbild"
-						class="h-full w-full object-cover object-top md:object-center"
-						loading="eager"
-					>
-				</div>
-			</aside>
-
-			<div class="flex min-h-screen flex-1 flex-col bg-base-100 md:w-2/3">
-				<header class="border-b border-base-300 px-6 py-8 text-center md:text-left">
-					<NuxtLinkLocale to="/" class="mx-auto block w-full max-w-5xl">
-						<h1 class="my-2 text-3xl font-bold md:text-4xl">
-							Moritz Toppmöller
-						</h1>
-						<p class="text-base opacity-80">
-							{{ t("system.subtitle") }}
-						</p>
-					</NuxtLinkLocale>
-					<div class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
-						<NuxtLink
-							v-for="link in profileLinks"
-							:key="link.id"
-							class="badge inline-flex items-center gap-2 badge-outline badge-xl text-xs font-medium transition badge-secondary hover:text-primary hover:badge-primary"
-							:href="link.href"
-							target="_blank"
-							:aria-label="link.id"
+	<UApp :locale="uiLocale">
+		<div class="min-h-screen bg-muted">
+			<div class="flex flex-col md:flex-row">
+				<aside class="md:w-1/3">
+					<div class="relative top-0 h-64 overflow-hidden md:sticky md:h-screen">
+						<img
+							src="/hero.webp"
+							alt="Hintergrundbild"
+							class="h-full w-full object-cover object-top md:object-center"
+							loading="eager"
 						>
-							<Icon :name="link.icon" size="1.1em" class="shrink-0" />
-							<span>{{ link.id }}</span>
-						</NuxtLink>
 					</div>
-				</header>
+				</aside>
 
-				<main id="main" class="flex-1 bg-base-200 p-6">
-					<div class="mx-auto w-full max-w-5xl">
-						<NuxtPage />
-					</div>
-				</main>
+				<div class="flex min-h-screen flex-1 flex-col bg-default md:w-2/3">
+					<header class="border-b border-default px-6 py-8 text-center md:text-left">
+						<NuxtLinkLocale to="/" class="mx-auto block w-full max-w-5xl">
+							<h1 class="my-2 text-3xl font-bold md:text-4xl">
+								Moritz Toppmöller
+							</h1>
+							<p class="text-base opacity-80">
+								{{ t("system.subtitle") }}
+							</p>
+						</NuxtLinkLocale>
+						<div class="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
+							<UButton
+								v-for="link in profileLinks"
+								:key="link.id"
+								:to="link.href"
+								target="_blank"
+								:aria-label="link.id"
+								:icon="link.icon"
+								:label="link.id"
+								color="secondary"
+								variant="outline"
+								size="sm"
+								class="h-8 px-3.5 text-xs font-medium ring-2 hover:bg-transparent hover:text-primary hover:ring-primary"
+								:ui="{ leadingIcon: 'size-[1.1em]' }"
+							/>
+						</div>
+					</header>
 
-				<footer class="border-t border-base-300 p-6 text-sm">
-					<div class="mx-auto w-full max-w-5xl">
-						<div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between">
-							<div class="flex flex-col gap-2">
-								<nav class="flex flex-wrap gap-3">
-									<NuxtLinkLocale class="link link-hover hover:link-primary" to="/impressum">
-										{{
-											t("system.imprint")
-										}}
-									</NuxtLinkLocale>
-									<NuxtLinkLocale class="link link-hover hover:link-primary" to="/datenschutz">
-										{{
-											t("system.privacy")
-										}}
-									</NuxtLinkLocale>
-									<NuxtLinkLocale class="link link-hover hover:link-primary" to="/agb">
-										{{
-											t("system.terms")
-										}}
-									</NuxtLinkLocale>
-								</nav>
-							</div>
+					<main id="main" class="flex-1 bg-muted p-6">
+						<div class="mx-auto w-full max-w-5xl">
+							<NuxtPage />
+						</div>
+					</main>
 
-							<div class="flex flex-row gap-6 md:items-center">
-								<div class="join self-center" role="group" :aria-label="t('system.language')">
-									<button
-										type="button"
-										class="btn join-item btn-sm btn-primary"
-										:class="locale === 'de' ? '' : 'btn-outline'"
-										:aria-pressed="locale === 'de'"
-										aria-label="Sprache Deutsch"
-										@click="navigateTo(switchLocalePath('de'))"
-									>
-										DE
-									</button>
-									<button
-										type="button"
-										class="btn join-item btn-sm btn-primary"
-										:class="locale === 'en' ? '' : 'btn-outline'"
-										:aria-pressed="locale === 'en'"
-										aria-label="Language English"
-										@click="navigateTo(switchLocalePath('en'))"
-									>
-										EN
-									</button>
+					<footer class="border-t border-default p-6 text-sm">
+						<div class="mx-auto w-full max-w-5xl">
+							<div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between">
+								<div class="flex flex-col gap-2">
+									<nav class="flex flex-wrap gap-3">
+										<NuxtLinkLocale class="hover:text-primary hover:underline" to="/impressum">
+											{{
+												t("system.imprint")
+											}}
+										</NuxtLinkLocale>
+										<NuxtLinkLocale class="hover:text-primary hover:underline" to="/datenschutz">
+											{{
+												t("system.privacy")
+											}}
+										</NuxtLinkLocale>
+										<NuxtLinkLocale class="hover:text-primary hover:underline" to="/agb">
+											{{
+												t("system.terms")
+											}}
+										</NuxtLinkLocale>
+									</nav>
 								</div>
 
-								<div class="join self-center" role="group" :aria-label="t('system.theme')">
-									<client-only>
-										<button
-											type="button"
-											class="btn join-item btn-sm btn-primary"
-											:class="colorMode.value === 'light' ? '' : 'btn-outline'"
-											:aria-pressed="colorMode.value === 'light'"
-											aria-label="Lichtmodus aktivieren"
-											@click="setTheme('light')"
+								<div class="flex flex-row gap-6 md:items-center">
+									<UFieldGroup class="self-center" role="group" :aria-label="t('system.language')">
+										<UButton
+											color="primary"
+											size="sm"
+											:variant="locale === 'de' ? 'solid' : 'outline'"
+											:aria-pressed="locale === 'de'"
+											aria-label="Sprache Deutsch"
+											@click="navigateTo(switchLocalePath('de'))"
 										>
-											<Icon name="mdi:white-balance-sunny" size="1.2em" />
-										</button>
-										<button
-											type="button"
-											class="btn join-item btn-sm btn-primary"
-											:class="colorMode.value === 'dark' ? '' : 'btn-outline'"
-											:aria-pressed="colorMode.value === 'dark'"
-											aria-label="Dunkelmodus aktivieren"
-											@click="setTheme('dark')"
+											DE
+										</UButton>
+										<UButton
+											color="primary"
+											size="sm"
+											:variant="locale === 'en' ? 'solid' : 'outline'"
+											:aria-pressed="locale === 'en'"
+											aria-label="Language English"
+											@click="navigateTo(switchLocalePath('en'))"
 										>
-											<Icon name="mdi:weather-night" size="1.2em" />
-										</button>
-									</client-only>
+											EN
+										</UButton>
+									</UFieldGroup>
+
+									<ClientOnly>
+										<UFieldGroup class="self-center" role="group" :aria-label="t('system.theme')">
+											<UButton
+												icon="i-lucide-sun"
+												color="primary"
+												size="sm"
+												:variant="colorMode.value === 'light' ? 'solid' : 'outline'"
+												:aria-pressed="colorMode.value === 'light'"
+												aria-label="Lichtmodus aktivieren"
+												@click="setTheme('light')"
+											/>
+											<UButton
+												icon="i-lucide-moon"
+												color="primary"
+												size="sm"
+												:variant="colorMode.value === 'dark' ? 'solid' : 'outline'"
+												:aria-pressed="colorMode.value === 'dark'"
+												aria-label="Dunkelmodus aktivieren"
+												@click="setTheme('dark')"
+											/>
+										</UFieldGroup>
+									</ClientOnly>
 								</div>
 							</div>
 						</div>
-					</div>
-				</footer>
+					</footer>
+				</div>
 			</div>
 		</div>
-	</div>
+	</UApp>
 </template>
 
 <script setup lang="ts">
+	import { de, en } from "@nuxt/ui/locale"
+
 	const { t, locale } = useI18n()
+	const uiLocale = computed(() => locale.value === "en"
+		? en
+		: de)
 	const switchLocalePath = useSwitchLocalePath()
 	const localeHead = useLocaleHead()
 
@@ -144,37 +152,37 @@
 		{
 			id: "LinkedIn",
 			href: "https://www.linkedin.com/in/moritz-toppm%C3%B6ller-2a66a7200/",
-			icon: "mdi:linkedin",
+			icon: "i-lucide-linkedin",
 		},
 		{
 			id: "Instagram",
 			href: "https://www.instagram.com/moritz.topp/",
-			icon: "mdi:instagram",
+			icon: "i-lucide-instagram",
 		},
 		{
 			id: "ORCID",
 			href: "https://orcid.org/0009-0000-6056-7402",
-			icon: "simple-icons:orcid",
+			icon: "i-simple-icons-orcid",
 		},
 		{
 			id: "ResearchGate",
 			href: "https://www.researchgate.net/profile/Moritz-Toppmoeller",
-			icon: "simple-icons:researchgate",
+			icon: "i-simple-icons-researchgate",
 		},
 		{
 			id: "GitHub",
 			href: "https://github.com/moritz-topp",
-			icon: "mdi:github",
+			icon: "i-lucide-github",
 		},
 		{
 			id: "GitLab",
 			href: "https://gitlab.ub.uni-bielefeld.de/moritz.toppmoeller",
-			icon: "mdi:gitlab",
+			icon: "i-lucide-gitlab",
 		},
 		{
 			id: "Uni Bielefeld (Profil)",
 			href: "https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=185865553",
-			icon: "mdi:school",
+			icon: "i-lucide-graduation-cap",
 		},
 	]
 </script>

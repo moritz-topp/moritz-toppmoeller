@@ -2,19 +2,19 @@
 	<div class="container">
 		<div class="prose">
 			<nav class="not-prose mb-4 flex flex-wrap gap-2">
-				<NuxtLinkLocale class="btn btn-xs btn-primary" to="/agb">
+				<UButton :to="localePath('/agb')" color="primary" variant="solid" size="xs">
 					{{ t("system.terms") }}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-outline btn-xs btn-primary" to="/agb/av">
+				</UButton>
+				<UButton :to="localePath('/agb/av')" color="primary" variant="outline" size="xs">
 					{{
 						t("system.av")
 					}}
-				</NuxtLinkLocale>
-				<NuxtLinkLocale class="btn btn-outline btn-xs btn-primary" to="/agb/dsa">
+				</UButton>
+				<UButton :to="localePath('/agb/dsa')" color="primary" variant="outline" size="xs">
 					{{
 						t("system.dsa")
 					}}
-				</NuxtLinkLocale>
+				</UButton>
 			</nav>
 
 			<h1>Allgemeine Geschäftsbedingungen</h1>
@@ -265,6 +265,7 @@
 </template>
 
 <script setup lang="ts">
+	const localePath = useLocalePath()
 	const { t } = useI18n()
 
 	useSeoMeta({
