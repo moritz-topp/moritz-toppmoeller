@@ -15,7 +15,7 @@
 				</UButton>
 			</nav>
 
-			<h1>Meldebogen nach Art. A16 DSA</h1>
+			<h1>Meldebogen nach Art. 16 DSA</h1>
 			<form class="flex flex-col" @submit.prevent="sendMail()">
 				<h2 id="dsa-info-label">
 					1. Bitte benennen Sie die aus Ihrer Sicht rechtswidrige Information und begründen Sie, warum Sie

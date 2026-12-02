@@ -148,14 +148,14 @@
 			<h2>§ 7 Unterstützungspflichten des Auftragsverarbeiters</h2>
 			<p>
 				(1) Der Auftragsverarbeiter wird den Auftraggeber gem. Art. 28 Abs. 3 lit. e DSGVO bei dessen Pflichten
-				zur Wahrung der Betroffenenrechte aus Kapitel III, Art. 12 – 22 DSGVO unterstützen. Dies gilt
+				zur Wahrung der Betroffenenrechte aus Kapitel III, Art. 12 - 22 DSGVO unterstützen. Dies gilt
 				insbesondere für die Erteilung von Auskünften und die Löschung, Berichtigung oder Einschränkung
 				personenbezogener Daten. Die Reichweite der Unterstützungspflicht bestimmt sich im Einzelfall unter
 				Berücksichtigung der Art der Verarbeitung.
 			</p>
 			<p>
 				(2) Der Auftragsverarbeiter wird den Auftraggeber ferner gem. Art. 28 Abs. 3 lit. f DSGVO bei dessen
-				Pflichten nach Art. 32 – 36 DSGVO (insb. Meldepflichten) unterstützen. Die Reichweite dieser
+				Pflichten nach Art. 32 - 36 DSGVO (insb. Meldepflichten) unterstützen. Die Reichweite dieser
 				Unterstützungspflicht bestimmt sich im Einzelfall unter Berücksichtigung der Art der Verarbeitung und
 				der dem Auftragsverarbeiter zur Verfügung stehenden Informationen.
 			</p>
@@ -210,7 +210,7 @@
 			</p>
 			<p>
 				(7) Der Auftragsverarbeiter hat sich von seinen Unterauftragsverarbeitern bestätigen zu lassen, dass
-				diese – soweit gesetzlich vorgeschrieben – einen Datenschutzbeauftragten benannt haben.
+				diese - soweit gesetzlich vorgeschrieben - einen Datenschutzbeauftragten benannt haben.
 			</p>
 			<p>
 				(8) Die Beauftragung von Subunternehmern in Drittstaaten ist nur zulässig, wenn die gesetzlichen
@@ -285,7 +285,7 @@
 				übrigen Bestimmungen hiervon unberührt.
 			</p>
 			<p>(4) Sämtliche Anlagen zu diesem Vertrag sind Vertragsbestandteil.</p>
-			<h2>Anlage 1 – Auftragsdetails</h2>
+			<h2>Anlage 1 - Auftragsdetails</h2>
 			<h3>Der vorliegende Vertrag umfasst (ggf. im Zusammenhang mit dem Hauptvertrag):</h3>
 			<p>
 				Hosting (im genaueren Website-Hosting, E-Mail-Hosting, etc.), Newsletter-Dienst und Social-Media
@@ -299,7 +299,7 @@
 			<h3>Bei dem Kreis der von der Datenverarbeitung betroffenen Personen handelt es sich um:</h3>
 			<p>Kunden und Interessenten des Auftraggebers</p>
 			<h2>
-				Anlage 2 – Liste der bestehenden technischen und organisatorischen Maßnahmen des Auftragsverarbeiters
+				Anlage 2 - Liste der bestehenden technischen und organisatorischen Maßnahmen des Auftragsverarbeiters
 				nach Art. 32 DSGVO
 			</h2>
 			<p>
@@ -386,7 +386,7 @@
 				Der Auftragsverarbeiter wird die in dieser Anlage niedergelegten technischen und organisatorischen
 				Maßnahmen im Abstand von einem Jahr und anlassbezogen, prüfen, evaluieren und bei Bedarf anpassen.
 			</p>
-			<h2>Anlage 3 – Liste der bestehenden Subunternehmer zum Zeitpunkt des Vertragsschlusses</h2>
+			<h2>Anlage 3 - Liste der bestehenden Subunternehmer zum Zeitpunkt des Vertragsschlusses</h2>
 			<h3>Hetzner Online GmbH</h3>
 			<p>Industriestr. 25, 91710 Gunzenhausen (Deutschland)</p>
 			<p>Leistung: Hosting und Infrastruktur</p>
@@ -396,7 +396,7 @@
 			<p>Leistung: Hosting und Infrastruktur</p>
 			<p>Ort der Leistungserbingung: Frankfurt, Stockholm (Schweden), Paris (Frankreich), Dublin (Irland)</p>
 			<USeparator color="primary" class="my-4" />
-			<h2>Meldebogen nach Art. A16 DSA</h2>
+			<h2>Meldebogen nach Art. 16 DSA</h2>
 		</div>
 	</div>
 </template>
