@@ -1,21 +1,19 @@
 minimumReleaseAgeExcludePrune: true
-trustPolicyExcludePrune: true
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 43200
-
-trustPolicyExclude:
-  - semver@6.3.1
+trustPolicyExcludePrune: true
 
 publicHoistPattern:
   - nuxt-schema-org
 
 shellEmulator: true
-# vue-router 5.5.2 reads the global __VUE_OPTIONS_API__, which is undefined during dev SSR (500 on every page)
-overrides:
-  vue-router: 5.5.1
 
 allowBuilds:
-  "@parcel/watcher": true
   esbuild: true
+  sharp: true
   unrs-resolver: true
   vue-demi: true
+
+permissions:
+  "@nuxtjs/seo":
+    skills: true

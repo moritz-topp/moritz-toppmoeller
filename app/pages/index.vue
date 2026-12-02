@@ -27,8 +27,8 @@
 	const content = {
 		education: {
 			title: t("education.title"),
-			icon: "i-lucide-graduation-cap",
-			itemIcon: "i-lucide-book-marked",
+			icon: "lucide:graduation-cap",
+			itemIcon: "lucide:book-marked",
 			items: [
 				{
 					id: "masters",
@@ -44,8 +44,8 @@
 		},
 		experience: {
 			title: t("experience.title"),
-			icon: "i-lucide-briefcase",
-			itemIcon: "i-lucide-boxes",
+			icon: "lucide:briefcase",
+			itemIcon: "lucide:boxes",
 			items: [
 				{
 					id: "temi",
@@ -71,8 +71,8 @@
 		},
 		publications: {
 			title: t("publications.title"),
-			icon: "i-lucide-book-open",
-			itemIcon: "i-lucide-file-text",
+			icon: "lucide:book-open",
+			itemIcon: "lucide:file-text",
 			items: [
 				{
 					id: "bmc2026-gravity",
@@ -102,8 +102,8 @@
 		},
 		languages: {
 			title: t("languages.title"),
-			icon: "i-lucide-languages",
-			itemIcon: "i-lucide-bookmark",
+			icon: "lucide:languages",
+			itemIcon: "lucide:bookmark",
 			items: [
 				{
 					id: "de",
@@ -119,8 +119,8 @@
 		},
 		interests: {
 			title: t("interests.title"),
-			icon: "i-lucide-compass",
-			itemIcon: "i-lucide-sparkle",
+			icon: "lucide:compass",
+			itemIcon: "lucide:sparkle",
 			items: [
 				{
 					id: "digitalMedicine",

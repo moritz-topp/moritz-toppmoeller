@@ -15,7 +15,7 @@
 				</UButton>
 			</nav>
 
-			<h1>Auftragverarbeitungsvertrag</h1>
+			<h1>Auftrag&shy;verarbeitungs&shy;vertrag</h1>
 			<p>Zwischen dem Auftraggeber und</p>
 			<p>Moritz Toppmöller <br>Nordhorner Str. 31 <br>33335 Gütersloh</p>
 			<p>
@@ -396,7 +396,7 @@
 			<p>Leistung: Hosting und Infrastruktur</p>
 			<p>Ort der Leistungserbingung: Frankfurt, Stockholm (Schweden), Paris (Frankreich), Dublin (Irland)</p>
 			<USeparator color="primary" class="my-4" />
-			<h1>Meldebogen nach Art. A16 DSA</h1>
+			<h2>Meldebogen nach Art. A16 DSA</h2>
 		</div>
 	</div>
 </template>

@@ -40,6 +40,7 @@
 				<div class="w-full md:px-4">
 					<UTextarea
 						v-model="dsa.address"
+						required
 						placeholder="..."
 						aria-labelledby="dsa-address-label"
 						color="primary"
@@ -90,6 +91,10 @@
 						Datenschutzerklärung
 					</NuxtLinkLocale>.
 				</p>
+				<p v-if="error" role="alert" class="mx-auto mt-4 text-center font-bold">
+					Die Meldung konnte nicht gesendet werden. Bitte füllen Sie die Felder 1 und 2 aus und versuchen Sie es
+					erneut.
+				</p>
 				<button
 					:disabled="send || loading"
 					:class="send ? 'text-primary bg-white' : ''"
@@ -106,7 +111,7 @@
 
 			<hr>
 
-			<h1>AGB-Inhaltemoderation</h1>
+			<h2>AGB-Inhaltemoderation</h2>
 			<p>
 				Wenn Sie unsere Angebote nutzen und dabei Inhalte (Text-, Bild-, Audio- oder Video-Beiträge) in unseren
 				Online-Angeboten speichern, hochladen oder posten, sind Sie allein für diese Inhalte verantwortlich und
@@ -217,13 +222,23 @@
 
 	const send = ref(false)
 	const loading = ref(false)
+	const error = ref(false)
 	async function sendMail() {
 		loading.value = true
-		await $fetch("/api/dsa", {
-			method: "POST",
-			body: dsa.value,
-		})
-		send.value = true
-		loading.value = false
+		error.value = false
+		try {
+			await $fetch("/api/dsa", {
+				method: "POST",
+				body: dsa.value,
+			})
+			send.value = true
+		}
+		catch {
+			error.value = true
+		}
+		finally {
+			// Re-enable the button when sending failed, too
+			loading.value = false
+		}
 	}
 </script>

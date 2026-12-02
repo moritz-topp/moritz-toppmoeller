@@ -1,4 +1,5 @@
 import antfu from "@antfu/eslint-config"
+import tailwind from "eslint-plugin-tailwindcss"
 import { globalIgnores } from "eslint/config"
 import withNuxt from "./.nuxt/eslint.config.mjs"
 
@@ -10,11 +11,8 @@ export default withNuxt(
 				indent: "tab",
 				quotes: "double",
 			},
-			typescript: true,
 			vue: {
 				overrides: {
-					"no-alert": "off",
-					"no-console": "off",
 					"vue/script-indent": [
 						"error",
 						"tab",
@@ -32,16 +30,29 @@ export default withNuxt(
 				},
 			},
 		},
+		{
+			rules: {
+				"no-alert": "off",
+				"no-console": "off",
+			},
+		},
+		tailwind.configs.recommended,
+		{
+			settings: {
+				tailwindcss: {
+					// `ui` holds the classes of Nuxt UI components
+					attributes: ["class", "ui"],
+					cssConfigPath: "./app/assets/main.css",
+				},
+			},
+		},
 	),
 	globalIgnores([
 		".pnpm-store/**",
 		".nuxt/**",
 		".output/**",
+		".data/**",
 		"node_modules/**",
+		".playwright-mcp/**",
 	]),
-	{
-		rules: {
-			"no-console": "off",
-		},
-	},
 )

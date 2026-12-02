@@ -4,21 +4,24 @@
 			<div class="flex flex-col md:flex-row">
 				<aside class="md:w-1/3">
 					<div class="relative top-0 h-64 overflow-hidden md:sticky md:h-screen">
-						<img
-							src="/hero.webp"
-							alt="Hintergrundbild"
-							class="h-full w-full object-cover object-top md:object-center"
+						<t-img
+							src="/ipx/hero.webp"
+							:width="773"
+							:height="1080"
+							alt=""
 							loading="eager"
-						>
+							class="size-full object-top md:object-center"
+						/>
 					</div>
 				</aside>
 
 				<div class="flex min-h-screen flex-1 flex-col bg-default md:w-2/3">
 					<header class="border-b border-default px-6 py-8 text-center md:text-left">
 						<NuxtLinkLocale to="/" class="mx-auto block w-full max-w-5xl">
-							<h1 class="my-2 text-3xl font-bold md:text-4xl">
+							<!-- Pages other than the home page have their own h1 -->
+							<component :is="isHome ? 'h1' : 'p'" class="my-2 text-3xl font-bold md:text-4xl">
 								Moritz Toppmöller
-							</h1>
+							</component>
 							<p class="text-base opacity-80">
 								{{ t("system.subtitle") }}
 							</p>
@@ -97,7 +100,7 @@
 									<ClientOnly>
 										<UFieldGroup class="self-center" role="group" :aria-label="t('system.theme')">
 											<UButton
-												icon="i-lucide-sun"
+												icon="lucide:sun"
 												color="primary"
 												size="sm"
 												:variant="colorMode.value === 'light' ? 'solid' : 'outline'"
@@ -106,7 +109,7 @@
 												@click="setTheme('light')"
 											/>
 											<UButton
-												icon="i-lucide-moon"
+												icon="lucide:moon"
 												color="primary"
 												size="sm"
 												:variant="colorMode.value === 'dark' ? 'solid' : 'outline'"
@@ -134,6 +137,9 @@
 		? en
 		: de)
 	const switchLocalePath = useSwitchLocalePath()
+	const localePath = useLocalePath()
+	const route = useRoute()
+	const isHome = computed(() => route.path === localePath("/"))
 	const localeHead = useLocaleHead()
 
 	useHead(() => localeHead.value)
@@ -152,37 +158,37 @@
 		{
 			id: "LinkedIn",
 			href: "https://www.linkedin.com/in/moritz-toppm%C3%B6ller-2a66a7200/",
-			icon: "i-lucide-linkedin",
+			icon: "simple-icons:linkedin",
 		},
 		{
 			id: "Instagram",
 			href: "https://www.instagram.com/moritz.topp/",
-			icon: "i-lucide-instagram",
+			icon: "simple-icons:instagram",
 		},
 		{
 			id: "ORCID",
 			href: "https://orcid.org/0009-0000-6056-7402",
-			icon: "i-simple-icons-orcid",
+			icon: "simple-icons:orcid",
 		},
 		{
 			id: "ResearchGate",
 			href: "https://www.researchgate.net/profile/Moritz-Toppmoeller",
-			icon: "i-simple-icons-researchgate",
+			icon: "simple-icons:researchgate",
 		},
 		{
 			id: "GitHub",
 			href: "https://github.com/moritz-topp",
-			icon: "i-lucide-github",
+			icon: "simple-icons:github",
 		},
 		{
 			id: "GitLab",
 			href: "https://gitlab.ub.uni-bielefeld.de/moritz.toppmoeller",
-			icon: "i-lucide-gitlab",
+			icon: "simple-icons:gitlab",
 		},
 		{
 			id: "Uni Bielefeld (Profil)",
 			href: "https://ekvv.uni-bielefeld.de/pers_publ/publ/PersonDetail.jsp?personId=185865553",
-			icon: "i-lucide-graduation-cap",
+			icon: "lucide:graduation-cap",
 		},
 	]
 </script>

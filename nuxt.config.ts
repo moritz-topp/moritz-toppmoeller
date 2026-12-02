@@ -1,4 +1,3 @@
-import tailwindcss from "@tailwindcss/vite"
 import { defineOrganization } from "nuxt-schema-org/schema"
 import { defineNuxtConfig } from "nuxt/config"
 import deMessages from "./i18n/locales/de.json" with { type: "json" }
@@ -10,7 +9,7 @@ export default defineNuxtConfig({
 		storage: "sessionStorage",
 		storageKey: "nuxt-color-mode",
 	},
-	css: ["~/assets/tailwind.css"],
+	css: ["~/assets/main.css"],
 	eslint: {
 		config: {
 			standalone: false,
@@ -59,23 +58,50 @@ export default defineNuxtConfig({
 			scan: true,
 		},
 	},
+	image: {
+		// Images are only generated while prerendering, there is no IPX (and no sharp) at runtime
+		provider: "ipxStatic",
+		quality: 80,
+	},
 	modules: [
 		"@nuxt/eslint",
-		"@nuxt/fonts",
+		"@nuxt/image",
 		"@nuxt/ui",
 		"@nuxtjs/i18n",
 		"@nuxtjs/seo",
 	],
+	nitro: {
+		compressPublicAssets: true,
+		prerender: {
+			crawlLinks: true,
+			routes: ["/"],
+		},
+	},
 	ogImage: {
 		enabled: false,
-	},
-	prerender: {
-		routes: ["/", "/robots.txt"],
-		crawlLinks: true,
 	},
 	robots: {
 		blockNonSeoBots: true,
 		credits: false,
+	},
+	routeRules: {
+		// Favicons rarely change
+		"/apple-touch-icon.png": {
+			headers: { "cache-control": "public, max-age=31536000" },
+		},
+		"/favicon-96x96.png": {
+			headers: { "cache-control": "public, max-age=31536000" },
+		},
+		"/favicon.ico": {
+			headers: { "cache-control": "public, max-age=31536000" },
+		},
+		"/favicon.svg": {
+			headers: { "cache-control": "public, max-age=31536000" },
+		},
+		// Image variants, all generated while prerendering
+		"/_ipx/**": {
+			headers: { "cache-control": "public, max-age=2592000" },
+		},
 	},
 	runtimeConfig: {
 		mail: {
@@ -106,26 +132,24 @@ export default defineNuxtConfig({
 	site: {
 		...deMessages.nuxtSiteConfig,
 		defaultLocale: "de-DE",
-		url: "https://www.moritz-topp.de",
+		url: "https://www.moritz-topp.de/",
 		trailingSlash: false,
 	},
 	sitemap: {
 		cacheMaxAgeSeconds: 86400,
 		credits: false,
-		xslColumns: [
-			{ label: "URL", width: "100%" },
-		],
-		xslTips: false,
+		xsl: false,
 		zeroRuntime: true,
 	},
 	skewProtection: false,
 	typescript: {
 		typeCheck: "build",
 	},
-	vite: {
-		plugins: [
-			tailwindcss(),
-		],
+	// The dev server has no prerendering, so it processes images on request
+	$development: {
+		image: {
+			provider: "ipx",
+		},
 	},
-	compatibilityDate: "2026-08-28",
+	compatibilityDate: "2026-11-30",
 })

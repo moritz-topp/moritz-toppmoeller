@@ -1,0 +1,26 @@
+# Build context of the image: only what `pnpm install` and the build need
+
+# Dependencies and build output, recreated in the image
+node_modules
+.nuxt
+.output
+.data
+.pnpm-store
+
+# Secrets, never in the image
+.env
+.env.*
+
+# Git, CI, editors and tools
+.git
+.github
+.vscode
+.idea
+.claude
+.playwright-mcp
+**/.DS_Store
+**/*.log
+
+# Docker
+Dockerfile*
+.dockerignore

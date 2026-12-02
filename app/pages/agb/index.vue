@@ -17,7 +17,7 @@
 				</UButton>
 			</nav>
 
-			<h1>Allgemeine Geschäftsbedingungen</h1>
+			<h1>Allgemeine Geschäfts&shy;bedingungen</h1>
 			<h2>§ 1 Geltungsbereich</h2>
 			<p>
 				Die folgenden Allgemeinen Geschäftsbedingungen (AGB) gelten für sämtliche Verträge (in schriftlicher
