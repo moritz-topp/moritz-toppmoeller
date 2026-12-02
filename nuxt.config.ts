@@ -98,6 +98,10 @@ export default defineNuxtConfig({
 		"/favicon.svg": {
 			headers: { "cache-control": "public, max-age=31536000" },
 		},
+		// Preview image of shared links, found and set by Nuxt SEO (public/og-image.jpg)
+		"/og-image.jpg": {
+			headers: { "cache-control": "public, max-age=2592000" },
+		},
 		// Image variants, all generated while prerendering
 		"/_ipx/**": {
 			headers: { "cache-control": "public, max-age=2592000" },
